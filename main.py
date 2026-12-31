@@ -2,7 +2,7 @@ from parser import parse_eq
 from solver import solve_eqs
 
 
-def fetch_input(eq_count):
+def fetch_input(eq_count=None):
     if eq_count is None:
         while True:
             raw_count = input("How many equations do you have? ").strip()
@@ -26,12 +26,50 @@ def fetch_input(eq_count):
     return equations
 
 
-def run_system(equations, show_equations):
-    parsed = [tokens for eq_str in equations for tokens in parse_eq(eq_str)]
+def format_eq(eq):
+    terms = []
+    for var, coeff in eq["vars"].items():
+        val = int(coeff) if coeff.is_integer() else coeff
+
+        if not terms:
+            if val == 1:
+                terms.append(var)
+            elif val == -1:
+                terms.append(f"-{var}")
+            else:
+                terms.append(f"{val}{var}")
+        else:
+            sign = "+" if val >= 0 else "-"
+            abs_val = abs(val)
+            coeff_str = "" if abs_val == 1 else str(abs_val)
+            terms.append(f"{sign} {coeff_str}{var}")
+
+    lhs = " ".join(terms) if terms else "0"
+    rhs_val = -eq["constant"] or 0.0
+    rhs = int(rhs_val) if rhs_val.is_integer() else rhs_val
+    return f"{lhs} = {rhs}"
+
+
+def run_system(equations, show_equations=True):
+    parsed = []
+    for eq_str in equations:
+        for tokens in parse_eq(eq_str):
+            parsed.append(tokens)
+
     solution = solve_eqs(parsed)
     if show_equations:
-        print("Equations:", *parsed, sep="\n")
-    print("Solution:", solution)
+        print("\nSimplified Equations:")
+        for eq in parsed:
+            print(" ", format_eq(eq))
+
+    if isinstance(solution, dict):
+        print("\nSolution:")
+        for var, val in solution.items():
+            val = val or 0.0
+            clean_val = int(val) if val.is_integer() else val
+            print(f"  {var} = {clean_val}")
+    else:
+        print("\nResult:", solution)
     print("-" * 40)
 
 

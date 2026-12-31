@@ -26,18 +26,48 @@ Run `main.py` with Python 3:
 python main.py
 ```
 
-### Example
+### Example 1 (3x3 System)
 
 ```text
 How many equations do you have? 3
 Enter equation 1: 2(x + y) - z = 9
 Enter equation 2: x - 2y + 3z = 14
 Enter equation 3: 3x + y = 2z + 3
-Equations:
-{'vars': {'x': 2.0, 'y': 2.0, 'z': -1.0}, 'constant': -9.0}
-{'vars': {'x': 1.0, 'y': -2.0, 'z': 3.0}, 'constant': -14.0}
-{'vars': {'x': 3.0, 'y': 1.0, 'z': -2.0}, 'constant': -3.0}
-Solution: {'x': 2.0, 'y': 3.0, 'z': 4.0}
+
+Simplified Equations:
+  2x + 2y - z = 9
+  x - 2y + 3z = 14
+  3x + y - 2z = 3
+
+Solution:
+  x = 2
+  y = 3
+  z = 4
+----------------------------------------
+```
+
+### Example 2 (5x5 System with Chained Equations)
+
+```text
+How many equations do you have? 4
+Enter equation 1: 2(a + b) - c + d - e = 6
+Enter equation 2: a - b + 2(c - d) + 3e = 12
+Enter equation 3: 3a + 2b - c - 2d + e = 4
+Enter equation 4: a + b + c = 2d - e + 8 = 15
+
+Simplified Equations:
+  2a + 2b - c + d - e = 6
+  a - b + 2c - 2d + 3e = 12
+  3a + 2b - c - 2d + e = 4
+  a + b + c = 15
+  2d - e = 7
+
+Solution:
+  a = 1
+  b = 2
+  c = 12
+  d = 5
+  e = 3
 ----------------------------------------
 ```
 
