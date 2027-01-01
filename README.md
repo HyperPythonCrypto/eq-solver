@@ -1,4 +1,5 @@
-# Equation Solver (eq-solver)
+# Equate
+### Zero-dependency linear equation parser and solver in Python
 
 A system of linear equations solver written from scratch in pure Python using zero external libraries. It parses raw algebraic equation strings for \(N\) arbitrary variables and solves them via Gaussian elimination.
 
